@@ -1,5 +1,7 @@
+.idea/
+.idea/*
+*.iml
 .venv/
 __pycache__/
 *.pyc
-.idea/
 bookstore.db

@@ -4,39 +4,30 @@ Module: database.py
 Author: Alejandro Munoz Garcia (Scrum Master)
 Sprint: Sprint 1 (October 6–19, 2026)
 Description: Manages SQLite database connections, schema initialization,
-             and default administrative account seeding.
+             and default administrative account seeding (Updated for 23-table RBAC schema).
 """
 
 import sqlite3
 import os
 import hashlib
 
-# sets DB name & connects to Amanda's DB
 DB_NAME = "bookstore.db"
 SCHEMA_FILE = "schema.sql"
 
-# helper func that creates the connection to the DB
+
 def get_connection():
     connection = sqlite3.connect(DB_NAME)
-
-    # enables foreign keys since by default they're OFF
     connection.execute("PRAGMA foreign_keys = ON;")
-
-    # allows accessing query results by column name (e.g., row['title']) instead of index (row[0])
     connection.row_factory = sqlite3.Row
     return connection
 
-# encrypts passwords using SHA-256 so the passwords aren't plaintext
+
 def hash_password(password):
     return hashlib.sha256(password.encode("utf-8")).hexdigest()
 
 
-
-# reads SQL file and makes the "table"
 def initialize_db():
-
-    # checks if the DB schematic file is present
-    if not os.path.exists((SCHEMA_FILE)):
+    if not os.path.exists(SCHEMA_FILE):
         print(f"Error: Could not find {SCHEMA_FILE}")
         return
 
@@ -44,29 +35,37 @@ def initialize_db():
         with open(SCHEMA_FILE, "r") as f:
             sql_script = f.read()
 
-            # executes all create tables into one
-            connection.executescript(sql_script)
+        # Executes the 23-table schema
+        connection.executescript(sql_script)
+        cursor = connection.cursor()
 
-            # lines 41 - 55 creates a admin user if none are in the DB.
-            cursor = connection.cursor()
-            cursor.execute("SELECT COUNT(*) FROM users;")
-            user_count = cursor.fetchone()[0]
+        # 1. Seed Roles table if empty (Owner = 1, Staff = 2)
+        cursor.execute("SELECT COUNT(*) FROM roles;")
+        if cursor.fetchone()[0] == 0:
+            cursor.execute("INSERT INTO roles (role_id, role_name) VALUES (1, 'owner'), (2, 'staff');")
+            connection.commit()
+            print("Roles seeded: 'owner' (ID: 1), 'staff' (ID: 2)")
 
-            if user_count == 0:
-                default_user = "admin"
-                default_pass = "admin123"
-                hashed = hash_password(default_pass)
+        # 2. Seed Default Admin user if empty
+        cursor.execute("SELECT COUNT(*) FROM users;")
+        if cursor.fetchone()[0] == 0:
+            default_user = "admin"
+            default_email = "admin@bookstore.com"
+            default_pass = "admin123"
+            hashed = hash_password(default_pass)
 
-                # uses '?' placeholders (parameterized query) to prevent SQL injection
-                cursor.execute(
-                    "INSERT INTO users (username, password_hash, role, active) VALUES (?, ?, 'owner', 1);",
-                    (default_user, hashed)
-                )
-                connection.commit()
-                print(f"Default user seeded: '{default_user}' (password: '{default_pass}') with role: 'owner'")
+            cursor.execute(
+                """
+                INSERT INTO users (role_id, username, email, password_hash, active) 
+                VALUES (1, ?, ?, ?, 1);
+                """,
+                (default_user, default_email, hashed)
+            )
+            connection.commit()
+            print(f"Default user seeded: '{default_user}' (email: '{default_email}') with role: 'owner'")
 
-            print("Database Initialized and tables created successfully!")
+        print("Database Initialized and all 23 tables created successfully!")
 
-# checks script is working
+
 if __name__ == "__main__":
     initialize_db()
