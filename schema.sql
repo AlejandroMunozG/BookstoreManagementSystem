@@ -1,0 +1,20 @@
+-- Bookstore Management System | Sprint 1 | S1-T01 and S1-T02
+-- SQLite 3; run with PRAGMA foreign_keys = ON on every connection.
+PRAGMA foreign_keys = ON;
+CREATE TABLE IF NOT EXISTS users (user_id INTEGER PRIMARY KEY, username TEXT NOT NULL UNIQUE, password_hash TEXT NOT NULL, role TEXT NOT NULL CHECK(role IN ('owner','staff')), active INTEGER NOT NULL DEFAULT 1 CHECK(active IN (0,1)));
+CREATE TABLE IF NOT EXISTS books (book_id INTEGER PRIMARY KEY, isbn TEXT NOT NULL UNIQUE CHECK(length(isbn) IN (10,13)), title TEXT NOT NULL CHECK(length(trim(title))>0), author TEXT NOT NULL CHECK(length(trim(author))>0), price_cents INTEGER NOT NULL CHECK(price_cents>=0), quantity INTEGER NOT NULL DEFAULT 0 CHECK(quantity>=0), reorder_level INTEGER NOT NULL DEFAULT 0 CHECK(reorder_level>=0), active INTEGER NOT NULL DEFAULT 1 CHECK(active IN (0,1)));
+CREATE TABLE IF NOT EXISTS customers (customer_id INTEGER PRIMARY KEY, name TEXT NOT NULL CHECK(length(trim(name))>0), contact_email TEXT, contact_phone TEXT, CHECK(contact_email IS NOT NULL OR contact_phone IS NOT NULL));
+CREATE TABLE IF NOT EXISTS suppliers (supplier_id INTEGER PRIMARY KEY, supplier_name TEXT NOT NULL UNIQUE CHECK(length(trim(supplier_name))>0), email TEXT, phone TEXT, active INTEGER NOT NULL DEFAULT 1 CHECK(active IN (0,1)));
+CREATE TABLE IF NOT EXISTS sales (sale_id INTEGER PRIMARY KEY, sold_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, sold_by INTEGER NOT NULL REFERENCES users(user_id), total_cents INTEGER NOT NULL DEFAULT 0 CHECK(total_cents>=0));
+CREATE TABLE IF NOT EXISTS sale_items (sale_item_id INTEGER PRIMARY KEY, sale_id INTEGER NOT NULL REFERENCES sales(sale_id) ON DELETE RESTRICT, book_id INTEGER NOT NULL REFERENCES books(book_id), quantity INTEGER NOT NULL CHECK(quantity>0), unit_price_cents INTEGER NOT NULL CHECK(unit_price_cents>=0), UNIQUE(sale_id,book_id));
+CREATE TABLE IF NOT EXISTS supplier_orders (supplier_order_id INTEGER PRIMARY KEY, supplier_id INTEGER NOT NULL REFERENCES suppliers(supplier_id), ordered_by INTEGER NOT NULL REFERENCES users(user_id), ordered_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, status TEXT NOT NULL DEFAULT 'draft' CHECK(status IN ('draft','submitted','partially_received','received','cancelled')));
+CREATE TABLE IF NOT EXISTS supplier_order_items (supplier_order_item_id INTEGER PRIMARY KEY, supplier_order_id INTEGER NOT NULL REFERENCES supplier_orders(supplier_order_id), book_id INTEGER NOT NULL REFERENCES books(book_id), ordered_quantity INTEGER NOT NULL CHECK(ordered_quantity>0), received_quantity INTEGER NOT NULL DEFAULT 0 CHECK(received_quantity>=0 AND received_quantity<=ordered_quantity), unit_cost_cents INTEGER NOT NULL CHECK(unit_cost_cents>=0), UNIQUE(supplier_order_id,book_id));
+CREATE TABLE IF NOT EXISTS special_orders (special_order_id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL REFERENCES customers(customer_id), book_id INTEGER REFERENCES books(book_id), requested_title TEXT NOT NULL CHECK(length(trim(requested_title))>0), requested_isbn TEXT, quantity INTEGER NOT NULL CHECK(quantity>0), requested_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, status TEXT NOT NULL DEFAULT 'requested' CHECK(status IN ('requested','ordered','arrived','fulfilled','cancelled')));
+CREATE TABLE IF NOT EXISTS inventory_adjustments (adjustment_id INTEGER PRIMARY KEY, book_id INTEGER NOT NULL REFERENCES books(book_id), adjusted_by INTEGER NOT NULL REFERENCES users(user_id), change_qty INTEGER NOT NULL CHECK(change_qty<>0), reason TEXT NOT NULL CHECK(length(trim(reason))>0), adjusted_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+CREATE INDEX IF NOT EXISTS idx_books_title ON books(title);
+CREATE INDEX IF NOT EXISTS idx_books_author ON books(author);
+CREATE INDEX IF NOT EXISTS idx_sale_items_sale ON sale_items(sale_id);
+CREATE INDEX IF NOT EXISTS idx_supplier_orders_supplier ON supplier_orders(supplier_id);
+CREATE INDEX IF NOT EXISTS idx_special_orders_customer ON special_orders(customer_id);
+-- Application-layer transactions must atomically update sale items, sale totals and inventory.
+-- Receiving must atomically increment received_quantity and inventory once per received batch.
