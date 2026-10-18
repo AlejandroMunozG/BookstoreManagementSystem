@@ -12,6 +12,7 @@ from tkinter import messagebox
 import database
 import auth_service
 from login_gui import loginWindow
+import inventory_gui  # Joseph Owens
 
 # shows start window after successful authentication
 def open_dashboard(role):
