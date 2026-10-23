@@ -5,3 +5,8 @@
 __pycache__/
 *.pyc
 bookstore.db
+# build output
+build/
+dist/
+*.spec
+.build-venv/

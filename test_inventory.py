@@ -21,7 +21,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 VALID_13 = "978-0-13-468599-1"     # Effective Java 3rd ed. (valid checksum)
 VALID_13_CLEAN = "9780134685991"
 VALID_10_X = "0-8044-2957-X"       # valid ISBN-10 ending in X
-VALID_10 = "0306406152"
+VALID_10_X_AS_13 = "9780804429573"
+VALID_10 = "0306406152"            # same book as 9780306406157
+VALID_10_AS_13 = "9780306406157"
+OTHER_13 = ["9780262033848", "9780201633610", "9780596007126", "9781491950357", "9780132350884"]
+
+
+def signed_out():
+    auth_service.current_session.update(user_id=None, username=None, email=None, role=None)
 
 
 class InventoryTestBase(unittest.TestCase):
@@ -34,14 +41,17 @@ class InventoryTestBase(unittest.TestCase):
             schema = f.read()
         conn = sqlite3.connect(self.db_path)
         conn.executescript(schema)
-        conn.execute("INSERT INTO users (user_id, username, password_hash, role) VALUES (1,'owner1','x','owner');")
-        conn.execute("INSERT INTO users (user_id, username, password_hash, role) VALUES (2,'staff1','x','staff');")
+        conn.execute("INSERT INTO roles (role_id, role_name) VALUES (1,'owner'), (2,'staff');")
+        conn.execute("INSERT INTO users (user_id, role_id, username, email, password_hash) "
+                     "VALUES (1, 1, 'owner1', 'owner1@example.com', 'x');")
+        conn.execute("INSERT INTO users (user_id, role_id, username, email, password_hash) "
+                     "VALUES (2, 2, 'staff1', 'staff1@example.com', 'x');")
         conn.commit()
         conn.close()
         self.login("owner")
 
     def tearDown(self):
-        auth_service.current_session.update(user_id=None, username=None, role=None)
+        signed_out()
         database.DB_NAME = self._orig_db
         os.remove(self.db_path)
 
@@ -62,16 +72,25 @@ class InventoryTestBase(unittest.TestCase):
         finally:
             conn.close()
 
+    def status(self, book_id):
+        return self.raw("SELECT s.status_name FROM inventory i JOIN inventory_statuses s "
+                        "ON s.inventory_status_id = i.inventory_status_id WHERE i.book_id = ?",
+                        (book_id,))[0][0]
+
 
 class TestCreate(InventoryTestBase):
-    def test_add_valid_book_normalizes_and_logs_initial_stock(self):
+    def test_add_valid_book_fills_all_tables(self):
         ok, msg, book_id = self.add()
         self.assertTrue(ok, msg)
-        ok, _, book = inv.get_book(book_id)
+        book = inv.get_book(book_id)[2]
         self.assertEqual(book["isbn"], VALID_13_CLEAN)
+        self.assertEqual(book["author"], "Joshua Bloch")
         self.assertEqual(book["price_cents"], 4599)
         self.assertEqual(book["quantity"], 5)
         self.assertEqual(book["availability"], "In stock")
+        self.assertEqual(self.raw("SELECT COUNT(*) FROM book_authors"), [(1,)])
+        self.assertEqual(self.raw("SELECT sale_price FROM customer_pricing"), [(45.99,)])
+        self.assertEqual(self.status(book_id), "in_stock")
         self.assertEqual(self.raw("SELECT change_qty, reason FROM inventory_adjustments"),
                          [(5, "Initial stock")])
 
@@ -79,26 +98,33 @@ class TestCreate(InventoryTestBase):
         ok, _, book_id = self.add(quantity=0)
         self.assertTrue(ok)
         self.assertEqual(inv.get_book(book_id)[2]["availability"], "Out of stock")
+        self.assertEqual(self.status(book_id), "out_of_stock")
         self.assertEqual(self.raw("SELECT COUNT(*) FROM inventory_adjustments"), [(0,)])
 
-    def test_isbn10_with_x_check_digit_accepted(self):
+    def test_isbn10_with_x_is_stored_as_isbn13(self):
         ok, msg, book_id = self.add(isbn=VALID_10_X)
         self.assertTrue(ok, msg)
-        self.assertEqual(inv.get_book(book_id)[2]["isbn"], "080442957X")
+        self.assertEqual(inv.get_book(book_id)[2]["isbn"], VALID_10_X_AS_13)
 
-    def test_duplicate_isbn_rejected_even_with_different_formatting(self):
-        self.assertTrue(self.add()[0])
-        ok, msg, _ = self.add(isbn=VALID_13_CLEAN, title="Other")
+    def test_duplicate_isbn_rejected_across_formats(self):
+        self.assertTrue(self.add(isbn=VALID_10)[0])
+        ok, msg, _ = self.add(isbn=VALID_10_AS_13, title="Other")
         self.assertFalse(ok)
         self.assertIn("already exists", msg)
         self.assertEqual(self.raw("SELECT COUNT(*) FROM books"), [(1,)])
+
+    def test_duplicate_detected_against_isbn10_stored_by_another_module(self):
+        conn = sqlite3.connect(self.db_path)  # another module stored a digits-only ISBN-10
+        conn.execute("INSERT INTO books (isbn, title) VALUES ('0306406152', 'Legacy row');")
+        conn.commit()
+        conn.close()
+        self.assertFalse(self.add(isbn=VALID_10_AS_13)[0])
 
     def test_invalid_isbns_rejected(self):
         for bad in ["", "   ", "123", "9780134685992", "0306406153", "97801346859AB",
                     "X306406152", "978013468599112"]:
             with self.subTest(isbn=bad):
-                ok, _, _ = self.add(isbn=bad)
-                self.assertFalse(ok)
+                self.assertFalse(self.add(isbn=bad)[0])
         self.assertEqual(self.raw("SELECT COUNT(*) FROM books"), [(0,)])
 
     def test_required_text_fields(self):
@@ -106,6 +132,7 @@ class TestCreate(InventoryTestBase):
             for bad in ["", "   ", None, "a" * 256, "bad\x00text"]:
                 with self.subTest(field=field, value=bad):
                     self.assertFalse(self.add(**{field: bad})[0])
+        self.assertFalse(self.add(author=" ; ; ")[0])  # separators only = no author
         self.assertTrue(self.add(title="a" * 255)[0])  # boundary: max length accepted
 
     def test_text_is_trimmed(self):
@@ -114,13 +141,35 @@ class TestCreate(InventoryTestBase):
         self.assertEqual((book["title"], book["author"]), ("Dune", "Frank Herbert"))
 
 
+class TestAuthors(InventoryTestBase):
+    def test_multiple_authors_and_reuse(self):
+        _, _, b1 = self.add(isbn=OTHER_13[1], title="Design Patterns",
+                            author="Erich Gamma; Richard Helm; Ralph Johnson; John Vlissides")
+        _, _, b2 = self.add(isbn=OTHER_13[0], title="Another", author="erich gamma")
+        self.assertEqual(inv.get_book(b1)[2]["author"],
+                         "Erich Gamma; Richard Helm; Ralph Johnson; John Vlissides")
+        self.assertEqual(self.raw("SELECT COUNT(*) FROM authors"), [(4,)])  # Gamma reused
+        self.assertEqual(len(inv.list_books("helm")[2]), 1)
+
+    def test_duplicate_names_collapsed_and_limit(self):
+        _, _, b = self.add(author="A Writer; a writer; A Writer")
+        self.assertEqual(inv.get_book(b)[2]["author"], "A Writer")
+        many = "; ".join(f"Author {i}" for i in range(inv.MAX_AUTHORS + 1))
+        self.assertFalse(self.add(isbn=VALID_10, author=many)[0])
+
+    def test_update_replaces_authors(self):
+        _, _, b = self.add()
+        inv.update_book(b, VALID_13, "Effective Java", "Josh Bloch; Guest Editor", "45.99", 2)
+        self.assertEqual(inv.get_book(b)[2]["author"], "Josh Bloch; Guest Editor")
+        self.assertEqual(self.raw("SELECT COUNT(*) FROM book_authors"), [(2,)])
+
+
 class TestPriceAndQuantityBoundaries(InventoryTestBase):
     def test_price_boundaries(self):
         accepted = {"0": 0, "0.00": 0, "0.01": 1, "19.99": 1999, "$1,250.50": 125050,
                     "100000.00": inv.MAX_PRICE_CENTS}
-        for i, (text, cents) in enumerate(accepted.items()):
-            isbn = ["9780306406157", "0306406152", VALID_13, VALID_10_X,
-                    "9780262033848", "9780201633610"][i]
+        isbns = [VALID_13] + OTHER_13
+        for isbn, (text, cents) in zip(isbns, accepted.items()):
             with self.subTest(price=text):
                 ok, msg, book_id = self.add(isbn=isbn, price=text)
                 self.assertTrue(ok, msg)
@@ -146,6 +195,32 @@ class TestPriceAndQuantityBoundaries(InventoryTestBase):
                 self.assertFalse(self.add(isbn=VALID_10, reorder_level=bad)[0])
 
 
+class TestPriceHistory(InventoryTestBase):
+    def test_same_day_change_updates_todays_price(self):
+        _, _, b = self.add(price="45.99")
+        inv.update_book(b, VALID_13, "Effective Java", "Joshua Bloch", "39.50", 2)
+        self.assertEqual(self.raw("SELECT sale_price, effective_to FROM customer_pricing"), [(39.5, None)])
+        self.assertEqual(inv.get_book(b)[2]["price_cents"], 3950)
+
+    def test_later_change_keeps_history(self):
+        _, _, b = self.add(price="45.99")
+        conn = sqlite3.connect(self.db_path)  # pretend the first price started 30 days ago
+        conn.execute("UPDATE customer_pricing SET effective_from = date('now','-30 day');")
+        conn.commit()
+        conn.close()
+        inv.update_book(b, VALID_13, "Effective Java", "Joshua Bloch", "39.50", 2)
+        history = inv.get_price_history(b)[2]
+        self.assertEqual([h["price_cents"] for h in history], [3950, 4599])
+        self.assertIsNone(history[0]["effective_to"])
+        self.assertIsNotNone(history[1]["effective_to"])
+        self.assertEqual(inv.get_book(b)[2]["price_cents"], 3950)
+
+    def test_unchanged_price_adds_no_row(self):
+        _, _, b = self.add()
+        inv.update_book(b, VALID_13, "New Title", "Joshua Bloch", "45.99", 2)
+        self.assertEqual(self.raw("SELECT COUNT(*) FROM customer_pricing"), [(1,)])
+
+
 class TestUpdate(InventoryTestBase):
     def test_update_details(self):
         _, _, book_id = self.add()
@@ -158,7 +233,7 @@ class TestUpdate(InventoryTestBase):
         self.assertEqual(book["quantity"], 5)  # update never changes stock
 
     def test_update_to_another_books_isbn_rejected(self):
-        _, _, first = self.add()
+        self.add()
         _, _, second = self.add(isbn=VALID_10, title="Second")
         ok, msg, _ = inv.update_book(second, VALID_13, "Second", "A", "1.00", 0)
         self.assertFalse(ok)
@@ -174,27 +249,32 @@ class TestUpdate(InventoryTestBase):
         self.assertFalse(inv.update_book(999, VALID_13, "T", "A", "1.00", 0)[0])
         self.assertFalse(inv.update_book(None, VALID_13, "T", "A", "1.00", 0)[0])
 
-    def test_low_stock_availability(self):
-        _, _, book_id = self.add(quantity=2, reorder_level=2)
+    def test_reorder_change_resyncs_status(self):
+        _, _, book_id = self.add(quantity=3, reorder_level=1)
+        self.assertEqual(self.status(book_id), "in_stock")
+        inv.update_book(book_id, VALID_13, "Effective Java", "Joshua Bloch", "45.99", 3)
         self.assertEqual(inv.get_book(book_id)[2]["availability"], "Low stock")
+        self.assertEqual(self.status(book_id), "low_stock")
 
 
 class TestDeactivate(InventoryTestBase):
-    def test_deactivate_hides_from_default_list_and_keeps_record(self):
+    def test_deactivate_marks_discontinued_and_keeps_record(self):
         _, _, book_id = self.add()
         ok, msg, _ = inv.deactivate_book(book_id)
         self.assertTrue(ok, msg)
+        self.assertEqual(self.status(book_id), "discontinued")
         self.assertEqual(inv.list_books()[2], [])
         listed = inv.list_books(include_inactive=True)[2]
         self.assertEqual(listed[0]["availability"], "Inactive")
         self.assertEqual(self.raw("SELECT COUNT(*) FROM books"), [(1,)])  # not deleted
 
-    def test_deactivate_twice_and_reactivate(self):
-        _, _, book_id = self.add()
+    def test_deactivate_twice_and_reactivate_restores_status(self):
+        _, _, book_id = self.add(quantity=2, reorder_level=2)
         inv.deactivate_book(book_id)
         self.assertFalse(inv.deactivate_book(book_id)[0])
         self.assertTrue(inv.reactivate_book(book_id)[0])
         self.assertTrue(inv.get_book(book_id)[2]["active"])
+        self.assertEqual(self.status(book_id), "low_stock")
 
     def test_cannot_adjust_inactive_book(self):
         _, _, book_id = self.add()
@@ -208,6 +288,7 @@ class TestAdjustStock(InventoryTestBase):
         self.assertEqual(inv.adjust_stock(book_id, "+3", "Found in back room")[2], 8)
         self.login("staff")
         self.assertEqual(inv.adjust_stock(book_id, -8, "Water damage")[2], 0)
+        self.assertEqual(self.status(book_id), "out_of_stock")
         history = inv.get_adjustment_history(book_id)[2]
         self.assertEqual([(h["change_qty"], h["username"]) for h in history],
                          [(-8, "staff1"), (3, "owner1"), (5, "owner1")])
@@ -235,13 +316,22 @@ class TestAdjustStock(InventoryTestBase):
         with self.assertLogs("bookstore.inventory", level="ERROR"):  # error is logged, not shown
             ok, _, _ = inv.adjust_stock(book_id, 4, "Recount")
         self.assertFalse(ok)
-        self.assertEqual(self.raw("SELECT quantity FROM books"), [(5,)])
+        self.assertEqual(self.raw("SELECT quantity_on_hand FROM inventory"), [(5,)])
+
+    def test_book_without_inventory_row_from_another_module(self):
+        conn = sqlite3.connect(self.db_path)
+        conn.execute("INSERT INTO books (isbn, title) VALUES (?, 'Catalog only');", (OTHER_13[2],))
+        conn.commit()
+        conn.close()
+        book = inv.list_books()[2][0]
+        self.assertEqual((book["quantity"], book["availability"]), (0, "Out of stock"))
+        self.assertEqual(inv.adjust_stock(book["book_id"], 4, "First delivery")[2], 4)
 
 
 class TestSecurity(InventoryTestBase):
     def test_must_be_signed_in(self):
         _, _, book_id = self.add()
-        auth_service.current_session.update(user_id=None, username=None, role=None)  # signed out
+        signed_out()
         self.assertFalse(self.add(isbn=VALID_10)[0])
         self.assertFalse(inv.update_book(book_id, VALID_13, "T", "A", "1", 0)[0])
         self.assertFalse(inv.deactivate_book(book_id)[0])
@@ -290,6 +380,36 @@ class TestSecurity(InventoryTestBase):
         self.assertFalse(ok)
         self.assertNotIn("sqlite", msg.lower())
         self.assertNotIn("Traceback", msg)
+
+
+class TestDatabaseStartup(unittest.TestCase):
+    """The app runs initialize_db() on every launch; it must work on an existing database."""
+
+    def test_initialize_twice_and_login(self):
+        fd, path = tempfile.mkstemp(suffix=".db")
+        os.close(fd)
+        orig = database.DB_NAME
+        database.DB_NAME = path
+        try:
+            database.initialize_db()
+            database.initialize_db()  # second launch
+            database.initialize_db()  # third launch
+            conn = sqlite3.connect(path)
+            self.assertEqual(conn.execute("SELECT COUNT(*) FROM users").fetchone(), (1,))
+            self.assertEqual(conn.execute("SELECT COUNT(*) FROM roles").fetchone(), (2,))
+            self.assertEqual(conn.execute("SELECT COUNT(*) FROM inventory_statuses").fetchone(), (4,))
+            conn.close()
+            ok, role, _ = auth_service.authenticate("admin", "admin123")
+            self.assertEqual((ok, role), (True, "owner"))
+        finally:
+            signed_out()
+            database.DB_NAME = orig
+            os.remove(path)
+
+    def test_schema_found_regardless_of_working_directory(self):
+        self.assertTrue(os.path.isabs(database.SCHEMA_FILE))
+        self.assertTrue(os.path.exists(database.SCHEMA_FILE))
+        self.assertTrue(os.path.isabs(database.DB_NAME))
 
 
 if __name__ == "__main__":

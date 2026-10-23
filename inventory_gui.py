@@ -33,6 +33,7 @@ from tkinter import ttk, messagebox
 
 import auth_service
 import inventory_service as inv
+from ui_widgets import FlatButton, entry_colors
 
 # palette shared with login_gui.py / main.py
 BG = "#f4f6f9"
@@ -119,13 +120,13 @@ class InventoryWindow:
         self.filter_var = tk.StringVar()
         self.filter_var.trace_add("write", lambda *_: self.refresh())
         tk.Entry(bar, textvariable=self.filter_var, font=(FONT, 11), relief="solid", bd=1,
-                 width=30).pack(side="left", padx=8, ipady=3)
+                 width=30, **entry_colors(fg=TEXT)).pack(side="left", padx=8, ipady=3)
         self.show_inactive = tk.BooleanVar(value=False)
         tk.Checkbutton(bar, text="Show inactive", variable=self.show_inactive, bg=CARD,
                        fg=TEXT, activebackground=CARD, command=self.refresh).pack(side="left")
 
         cols = ("isbn", "title", "author", "price", "qty", "reorder", "availability")
-        heads = ("ISBN", "Title", "Author", "Price", "Qty", "Reorder", "Availability")
+        heads = ("ISBN", "Title", "Author(s)", "Price", "Qty", "Reorder", "Availability")
         widths = (122, 165, 125, 80, 45, 60, 95)
         anchors = ("w", "w", "w", "e", "e", "e", "w")
         tree_frame = tk.Frame(card, bg=CARD)
@@ -153,14 +154,15 @@ class InventoryWindow:
         tk.Label(parent, text=label, font=(FONT, 10, "bold"), bg=CARD, fg=TEXT,
                  anchor="w").grid(row=row, column=0, sticky="w", pady=3)
         entry = tk.Entry(parent, font=(FONT, 11), relief="solid", bd=1, width=width,
-                         disabledbackground="#edf2f7", disabledforeground=MUTED)
+                         disabledbackground="#edf2f7", disabledforeground=MUTED,
+                         **entry_colors(fg=TEXT))
         entry.grid(row=row, column=1, sticky="ew", pady=3, ipady=3)
         return entry
 
     def _button(self, parent, text, command, bg=PRIMARY, fg="white"):
-        return tk.Button(parent, text=text, command=command, font=(FONT, 10, "bold"), bg=bg,
-                         fg=fg, activebackground=PRIMARY_DARK, activeforeground="white",
-                         relief="flat", cursor="hand2", padx=10, pady=4)
+        # FlatButton: tk.Button ignores colors on macOS, which hid white button text
+        return FlatButton(parent, text=text, command=command, font=(FONT, 10, "bold"), bg=bg,
+                          fg=fg, padx=10, pady=4)
 
     def _build_form_panel(self, parent):
         card = self._card(parent)
@@ -172,7 +174,7 @@ class InventoryWindow:
 
         self.isbn_entry = self._labeled_entry(card, 1, "ISBN")
         self.title_entry = self._labeled_entry(card, 2, "Title")
-        self.author_entry = self._labeled_entry(card, 3, "Author")
+        self.author_entry = self._labeled_entry(card, 3, "Author(s)")
         self.price_entry = self._labeled_entry(card, 4, "Price ($)")
         self.qty_entry = self._labeled_entry(card, 5, "Quantity")
         self.reorder_entry = self._labeled_entry(card, 6, "Reorder level")
@@ -257,6 +259,9 @@ class InventoryWindow:
         self._set(self.qty_entry, "0")
         self._set(self.reorder_entry, "0")
         self.form_title.configure(text="Add New Book")
+        if not self.status.cget("text"):
+            self.status.configure(text="Tip: separate multiple authors with a semicolon, "
+                                       "for example: Erich Gamma; Richard Helm", fg=MUTED)
         self.save_btn.configure(text="Add book")
         self.active_btn.configure(state="disabled", text="Deactivate", bg="#cbd5e0")
         self.adjust_btn.configure(state="disabled")
@@ -374,7 +379,7 @@ class InventoryWindow:
 def open_inventory(parent=None):
     """Open the inventory screen. Called from the main dashboard button."""
     window = tk.Toplevel(parent) if parent is not None else tk.Tk()
-    InventoryWindow(window)
+    window._inv = InventoryWindow(window)
     return window
 
 

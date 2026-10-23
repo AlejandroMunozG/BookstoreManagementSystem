@@ -10,6 +10,7 @@ Description: Tkinter graphical interface for user authentication,
 import tkinter as tk
 from tkinter import messagebox
 import auth_service
+from ui_widgets import FlatButton, entry_colors
 
 class loginWindow:
     def __init__(self, root, on_login_success=None):
@@ -18,7 +19,8 @@ class loginWindow:
 
         # window config
         self.root.title("Bookstore Management System - Sign In")
-        self.root.geometry("400x320")   # change the size of the window
+        # window size is set after the widgets are built (see end of __init__) so it
+        # always fits its contents; a fixed 400x320 cut off the Sign In button on macOS
         self.root.resizable(False,False) # if you can resize the window x,y
         self.root.configure(bg="#f4f6f9") # change color of background
 
@@ -40,26 +42,33 @@ class loginWindow:
 
         # username input entry
         tk.Label(card, text="Username", font=("Helvetica",10,"bold"),bg="white", fg="#2d3748", anchor="w").pack(fill="x")
-        self.username_entry = tk.Entry(card, font=("Helvetica",11), relief="solid", bd=1)
+        self.username_entry = tk.Entry(card, font=("Helvetica",11), relief="solid", bd=1, **entry_colors())
         self.username_entry.pack(fill="x", ipady=4, pady=(2, 10))
         self.username_entry.focus()
 
         # password input entry w/ masked password *
         tk.Label(card, text="Password", font=("Helvetica", 10, "bold"), bg="white", fg="#2d3748", anchor="w").pack(
             fill="x")
-        self.password_entry = tk.Entry(card, font=("Helvetica", 11), show="*", relief="solid", bd=1)
+        self.password_entry = tk.Entry(card, font=("Helvetica", 11), show="*", relief="solid", bd=1, **entry_colors())
         self.password_entry.pack(fill="x", ipady=4, pady=(2, 15))
 
         # submit btn
-        self.login_btn = tk.Button(
+        # FlatButton instead of tk.Button: macOS ignores tk.Button colors (white text vanished)
+        self.login_btn = FlatButton(
             card, text="Sign In", font=("Helvetica", 11, "bold"),
             bg="#2b6cb0", fg="white", activebackground="#2c5282", activeforeground="white",
-            relief="flat", cursor="hand2", command=self.handle_login
+            command=self.handle_login
         )
         self.login_btn.pack(fill="x", ipady=6)
 
         # binds enter key to work as pressing submuit button
         self.root.bind("<Return>", lambda event: self.handle_login())
+
+        # size the window to fit everything (at least 400 px wide)
+        self.root.update_idletasks()
+        width = max(400, self.root.winfo_reqwidth())
+        height = self.root.winfo_reqheight()
+        self.root.geometry(f"{width}x{height}")
 
     # reads input and asks auth_service to verify creds
     def handle_login(self):

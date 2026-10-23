@@ -1,0 +1,4 @@
+2026-10-18 19:07:30,356 - SECURITY - WARNING - Failed login attempt for username: 'admin'
+2026-10-18 19:07:30,364 - SECURITY - WARNING - Failed login attempt for username: 'admin' OR '1'='1'
+2026-10-18 19:08:35,784 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-18 19:08:48,809 - SECURITY - INFO - User logged out: username='admin'

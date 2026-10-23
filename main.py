@@ -13,13 +13,44 @@ import database
 import auth_service
 from login_gui import loginWindow
 import inventory_gui  # Joseph Owens
+import book_search_gui  # Adam Toucheque
+import supplier_gui  # Adam Toucheque
+import supplier_order_gui  # Adam Toucheque
+import sales_gui  # S1-T07 Sales Transactions
+import special_order_gui  # S2-T02 Customer Special Orders
+import inventory_report_gui  # S2-T03 Inventory Reports
+import order_report_gui  # S2-T05 Supplier & Customer Order Reports
+from ui_widgets import FlatButton  # colored buttons that also render on macOS
 
 # shows start window after successful authentication
 def open_dashboard(role):
     dash = tk.Tk()
     dash.title("Bookstore Management System — Main Menu")
-    dash.geometry("520x360")
+    dash.geometry("600x610")
     dash.configure(bg="#f4f6f9")
+
+    # Idle session check runs even when no feature buttons are pressed.
+    def check_session():
+        if not dash.winfo_exists():
+            return
+        if not auth_service.session_is_active(touch=False):
+            messagebox.showwarning("Session expired", "Your session expired due to inactivity. Please sign in again.")
+            dash.destroy()
+            start_app()
+            return
+        dash.after(1000, check_session)
+
+    def guarded(action):
+        def run():
+            if not auth_service.session_is_active():
+                messagebox.showwarning("Session expired", "Please sign in again.")
+                dash.destroy()
+                start_app()
+                return
+            action(dash)
+        return run
+
+    dash.after(1000, check_session)
 
     # header card
     header = tk.Frame(dash, bg="#2b6cb0", padx=20, pady=15)
@@ -41,16 +72,23 @@ def open_dashboard(role):
     body.pack(expand=True, fill="both", padx=20, pady=15)
 
     tk.Label(
-        body, text="Active Modules (Sprint 1)", font=("Helvetica", 11, "bold"),
+        body, text="Bookstore Management Modules", font=("Helvetica", 11, "bold"),
         bg="white", fg="#2d3748"
     ).pack(anchor="w", pady=(0, 10))
 
     # button for the other parts
-    btn_style = {"font": ("Helvetica", 10), "bg": "#edf2f7", "fg": "#2d3748", "relief": "groove"}
+    btn_style = {"font": ("Helvetica", 10), "bg": "#edf2f7", "fg": "#2d3748", "relief": "groove", "bd": 1, "pady": 6}
 
-    tk.Button(body, text="📦 Inventory Management (Package C - In Progress)", **btn_style).pack(fill="x", pady=3)
-    tk.Button(body, text="🔍 Book Search & Sales (Package D - In Progress)", **btn_style).pack(fill="x", pady=3)
-    tk.Button(body, text="🚚 Supplier Orders (Package E - In Progress)", **btn_style).pack(fill="x", pady=3)
+    FlatButton(body, text="📦 Inventory Management", command=guarded(inventory_gui.open_inventory),
+              **btn_style).pack(fill="x", pady=3)
+    FlatButton(body, text="🔍 Book Search", command=guarded(book_search_gui.open_book_search), **btn_style).pack(fill="x", pady=3)
+    FlatButton(body, text="🛒 Sales Transactions", command=guarded(sales_gui.open_sales), **btn_style).pack(fill="x", pady=3)
+    FlatButton(body, text="🏢 Supplier Management", command=guarded(supplier_gui.open_suppliers), **btn_style).pack(fill="x", pady=3)
+    FlatButton(body, text="🚚 Supplier Orders", command=guarded(supplier_order_gui.open_supplier_orders), **btn_style).pack(fill="x", pady=3)
+
+    FlatButton(body, text="📋 Customer Special Orders", command=guarded(special_order_gui.open_special_orders), **btn_style).pack(fill="x", pady=3)
+    FlatButton(body, text="📊 Inventory Reports", command=guarded(inventory_report_gui.open_inventory_reports), **btn_style).pack(fill="x", pady=3)
+    FlatButton(body, text="📑 Supplier & Customer Order Reports", command=guarded(order_report_gui.open_order_reports), **btn_style).pack(fill="x", pady=3)
 
     # logout button
     def handle_logout():
@@ -58,12 +96,13 @@ def open_dashboard(role):
         auth_service.logout()
         start_app()
 
-    tk.Button(
-        body, text="Exit Application", font=("Helvetica", 9),
-        bg="#e53e3e", fg="#ffffff", relief="flat", cursor="hand2",
-        command=dash.destroy
+    FlatButton(
+        body, text="Log Out", font=("Helvetica", 9),
+        bg="#e53e3e", fg="#ffffff",
+        command=handle_logout
     ).pack(fill="x", pady=(5, 0))
 
+    dash.protocol("WM_DELETE_WINDOW", lambda: (auth_service.logout(), dash.destroy()))
     dash.mainloop()
 
 # starts from login part
@@ -75,7 +114,15 @@ def start_app():
 
 if __name__ == "__main__":
     # initialize SQLite database & seed default user
-    database.initialize_db()
+    try:
+        database.initialize_db()
+    except Exception as exc:  # show the problem instead of failing silently in a packaged app
+        err_root = tk.Tk()
+        err_root.withdraw()
+        messagebox.showerror("Bookstore Management System",
+                             f"The database could not be opened.\n\n{exc}")
+        err_root.destroy()
+        raise SystemExit(1)
 
     # launch application
     start_app()

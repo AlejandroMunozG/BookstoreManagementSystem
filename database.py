@@ -9,10 +9,34 @@ Description: Manages SQLite database connections, schema initialization,
 
 import sqlite3
 import os
+import sys
 import hashlib
 
-DB_NAME = "bookstore.db"
-SCHEMA_FILE = "schema.sql"
+
+# Where files live. Running from source: schema.sql and bookstore.db sit next to
+# these .py files, no matter which folder the program was started from.
+# Packaged app (PyInstaller): schema.sql is bundled inside the app, and the
+# database goes in a writable folder in the user's home directory, because an
+# installed app's own folder is often read-only and is replaced on each rebuild.
+# Set the BOOKSTORE_DB environment variable to use a different database file.
+def _resource_dir():
+    if getattr(sys, "frozen", False):
+        return getattr(sys, "_MEIPASS", os.path.dirname(sys.executable))
+    return os.path.dirname(os.path.abspath(__file__))
+
+
+def _default_db_path():
+    if os.environ.get("BOOKSTORE_DB"):
+        return os.environ["BOOKSTORE_DB"]
+    if getattr(sys, "frozen", False):
+        data_dir = os.path.join(os.path.expanduser("~"), "BookstoreManagementSystem")
+        os.makedirs(data_dir, exist_ok=True)
+        return os.path.join(data_dir, "bookstore.db")
+    return os.path.join(_resource_dir(), "bookstore.db")
+
+
+DB_NAME = _default_db_path()
+SCHEMA_FILE = os.path.join(_resource_dir(), "schema.sql")
 
 
 def get_connection():
@@ -28,14 +52,15 @@ def hash_password(password):
 
 def initialize_db():
     if not os.path.exists(SCHEMA_FILE):
-        print(f"Error: Could not find {SCHEMA_FILE}")
-        return
+        # raise instead of returning, so the app reports the problem instead of
+        # opening a login window with no tables behind it
+        raise FileNotFoundError(f"Could not find the database schema file: {SCHEMA_FILE}")
 
     with get_connection() as connection:
         with open(SCHEMA_FILE, "r") as f:
             sql_script = f.read()
 
-        # Executes the 23-table schema
+        # Executes the 23-table schema (safe to re-run: IF NOT EXISTS everywhere)
         connection.executescript(sql_script)
         cursor = connection.cursor()
 
@@ -64,7 +89,7 @@ def initialize_db():
             connection.commit()
             print(f"Default user seeded: '{default_user}' (email: '{default_email}') with role: 'owner'")
 
-        print("Database Initialized and all 23 tables created successfully!")
+        print(f"Database ready: {DB_NAME}")
 
 
 if __name__ == "__main__":
