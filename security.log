@@ -2,3 +2,449 @@
 2026-10-18 19:07:30,364 - SECURITY - WARNING - Failed login attempt for username: 'admin' OR '1'='1'
 2026-10-18 19:08:35,784 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
 2026-10-18 19:08:48,809 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 18:31:26,090 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 18:31:29,635 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 18:57:14,884 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 18:57:14 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 18:57:14,885 - SECURITY - INFO - [AUTH] action=LOGIN_SUCCESS actor=admin result=SUCCESS details=Signed in with role 'owner'
+2026-10-23 18:57:14,893 - SECURITY - INFO - [ROLE_CHANGE] action=USER_CREATED actor=admin result=SUCCESS details=Created user 'cashier1' (id=2) with role 'staff'
+2026-10-23 18:57:14,900 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 18:57:14 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 18:57:14,900 - SECURITY - INFO - [AUTH] action=LOGOUT actor=admin result=SUCCESS details=User 'admin' signed out
+2026-10-23 18:57:14,907 - SECURITY - INFO - Successful login: username='cashier1', role='staff', user_id=2
+2026-10-23 18:57:14 - SECURITY - INFO - Successful login: username='cashier1', role='staff', user_id=2
+2026-10-23 18:57:14,907 - SECURITY - INFO - [AUTH] action=LOGIN_SUCCESS actor=cashier1 result=SUCCESS details=Signed in with role 'staff'
+2026-10-23 18:57:14,917 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'users.manage'
+2026-10-23 18:57:14 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'users.manage'
+2026-10-23 18:57:14,917 - SECURITY - WARNING - [ACCESS_DENIED] action=PERMISSION_DENIED actor=cashier1 result=DENIED details=Role 'staff' denied action 'users.manage'
+2026-10-23 18:57:14,923 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'roles.manage'
+2026-10-23 18:57:14 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'roles.manage'
+2026-10-23 18:57:14,923 - SECURITY - WARNING - [ACCESS_DENIED] action=PERMISSION_DENIED actor=cashier1 result=DENIED details=Role 'staff' denied action 'roles.manage'
+2026-10-23 18:57:14,931 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'audit.view'
+2026-10-23 18:57:14 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'audit.view'
+2026-10-23 18:57:14,931 - SECURITY - WARNING - [ACCESS_DENIED] action=PERMISSION_DENIED actor=cashier1 result=DENIED details=Role 'staff' denied action 'audit.view'
+2026-10-23 18:57:14,938 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'backup.manage'
+2026-10-23 18:57:14 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'backup.manage'
+2026-10-23 18:57:14,938 - SECURITY - WARNING - [ACCESS_DENIED] action=PERMISSION_DENIED actor=cashier1 result=DENIED details=Role 'staff' denied action 'backup.manage'
+2026-10-23 18:57:14,944 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'reports.inventory'
+2026-10-23 18:57:14 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'reports.inventory'
+2026-10-23 18:57:14,945 - SECURITY - WARNING - [ACCESS_DENIED] action=PERMISSION_DENIED actor=cashier1 result=DENIED details=Role 'staff' denied action 'reports.inventory'
+2026-10-23 18:57:14,952 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'reports.orders'
+2026-10-23 18:57:14 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'reports.orders'
+2026-10-23 18:57:14,952 - SECURITY - WARNING - [ACCESS_DENIED] action=PERMISSION_DENIED actor=cashier1 result=DENIED details=Role 'staff' denied action 'reports.orders'
+2026-10-23 18:57:14,958 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'inventory.deactivate'
+2026-10-23 18:57:14 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'inventory.deactivate'
+2026-10-23 18:57:14,958 - SECURITY - WARNING - [ACCESS_DENIED] action=PERMISSION_DENIED actor=cashier1 result=DENIED details=Role 'staff' denied action 'inventory.deactivate'
+2026-10-23 18:57:14,965 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'users.manage'
+2026-10-23 18:57:14 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'users.manage'
+2026-10-23 18:57:14,965 - SECURITY - WARNING - [ACCESS_DENIED] action=PERMISSION_DENIED actor=cashier1 result=DENIED details=Role 'staff' denied action 'users.manage'
+2026-10-23 18:57:14,978 - SECURITY - INFO - User logged out: username='cashier1'
+2026-10-23 18:57:14 - SECURITY - INFO - User logged out: username='cashier1'
+2026-10-23 18:57:14,978 - SECURITY - INFO - [AUTH] action=LOGOUT actor=cashier1 result=SUCCESS details=User 'cashier1' signed out
+2026-10-23 18:57:15,054 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 18:57:15 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 18:57:15,054 - SECURITY - INFO - [AUTH] action=LOGIN_SUCCESS actor=admin result=SUCCESS details=Signed in with role 'owner'
+2026-10-23 18:57:15,065 - SECURITY - INFO - [ROLE_CHANGE] action=USER_CREATED actor=admin result=SUCCESS details=Created user 'emp_bob' (id=2) with role 'staff'
+2026-10-23 18:57:15,072 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 18:57:15 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 18:57:15,072 - SECURITY - INFO - [AUTH] action=LOGOUT actor=admin result=SUCCESS details=User 'admin' signed out
+2026-10-23 18:57:15,080 - SECURITY - INFO - Successful login: username='emp_bob', role='staff', user_id=2
+2026-10-23 18:57:15 - SECURITY - INFO - Successful login: username='emp_bob', role='staff', user_id=2
+2026-10-23 18:57:15,081 - SECURITY - INFO - [AUTH] action=LOGIN_SUCCESS actor=emp_bob result=SUCCESS details=Signed in with role 'staff'
+2026-10-23 18:57:15,085 - SECURITY - INFO - User logged out: username='emp_bob'
+2026-10-23 18:57:15 - SECURITY - INFO - User logged out: username='emp_bob'
+2026-10-23 18:57:15,086 - SECURITY - INFO - [AUTH] action=LOGOUT actor=emp_bob result=SUCCESS details=User 'emp_bob' signed out
+2026-10-23 18:57:15,093 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 18:57:15 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 18:57:15,093 - SECURITY - INFO - [AUTH] action=LOGIN_SUCCESS actor=admin result=SUCCESS details=Signed in with role 'owner'
+2026-10-23 18:57:15,103 - SECURITY - INFO - [ROLE_CHANGE] action=ROLE_UPDATED actor=admin result=SUCCESS details=Changed role for 'emp_bob' (id=2) from 'staff' to 'owner'
+2026-10-23 18:57:15,111 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 18:57:15 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 18:57:15,111 - SECURITY - INFO - [AUTH] action=LOGOUT actor=admin result=SUCCESS details=User 'admin' signed out
+2026-10-23 18:57:15,118 - SECURITY - INFO - Successful login: username='emp_bob', role='owner', user_id=2
+2026-10-23 18:57:15 - SECURITY - INFO - Successful login: username='emp_bob', role='owner', user_id=2
+2026-10-23 18:57:15,118 - SECURITY - INFO - [AUTH] action=LOGIN_SUCCESS actor=emp_bob result=SUCCESS details=Signed in with role 'owner'
+2026-10-23 18:57:15,124 - SECURITY - INFO - User logged out: username='emp_bob'
+2026-10-23 18:57:15 - SECURITY - INFO - User logged out: username='emp_bob'
+2026-10-23 18:57:15,124 - SECURITY - INFO - [AUTH] action=LOGOUT actor=emp_bob result=SUCCESS details=User 'emp_bob' signed out
+2026-10-23 18:57:15,182 - SECURITY - WARNING - Failed login attempt for username: 'admin'
+2026-10-23 18:57:15 - SECURITY - WARNING - Failed login attempt for username: 'admin'
+2026-10-23 18:57:15,182 - SECURITY - WARNING - [AUTH] action=LOGIN_FAILED actor=admin result=FAILURE details=Invalid credentials for username 'admin'
+2026-10-23 18:57:15,188 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 18:57:15 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 18:57:15,188 - SECURITY - INFO - [AUTH] action=LOGIN_SUCCESS actor=admin result=SUCCESS details=Signed in with role 'owner'
+2026-10-23 18:57:15,199 - SECURITY - INFO - Book added: book_id=1 isbn=9780134685991 by user_id=1
+2026-10-23 18:57:15,205 - SECURITY - INFO - Stock adjusted: book_id=1 change=5 by user_id=1
+2026-10-23 18:57:15,224 - SECURITY - INFO - Supplier added: supplier_id=1 by user_id=1
+2026-10-23 18:57:15,230 - SECURITY - INFO - Supplier order created: order_id=1 by user_id=1
+2026-10-23 18:57:15,235 - SECURITY - INFO - Supplier order status changed: order_id=1 pending->ordered by user_id=1
+2026-10-23 18:57:15,242 - SECURITY - INFO - Special order created id=1 by user_id=1
+2026-10-23 18:57:15,247 - SECURITY - INFO - Special order status changed id=1 requested->ordered user_id=1
+2026-10-23 18:57:15,250 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 18:57:15 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 18:57:15,250 - SECURITY - INFO - [AUTH] action=LOGOUT actor=admin result=SUCCESS details=User 'admin' signed out
+2026-10-23 18:57:15,306 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 18:57:15 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 18:57:15,306 - SECURITY - INFO - [AUTH] action=LOGIN_SUCCESS actor=admin result=SUCCESS details=Signed in with role 'owner'
+2026-10-23 18:57:15,317 - SECURITY - INFO - Book added: book_id=1 isbn=9780134685991 by user_id=1
+2026-10-23 18:57:15,318 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 18:57:15 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 18:57:15,318 - SECURITY - INFO - [AUTH] action=LOGOUT actor=admin result=SUCCESS details=User 'admin' signed out
+2026-10-23 18:59:36,556 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 18:59:36 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 18:59:36,556 - SECURITY - INFO - [AUTH] action=LOGIN_SUCCESS actor=admin result=SUCCESS details=Signed in with role 'owner'
+2026-10-23 18:59:36,562 - SECURITY - INFO - [ROLE_CHANGE] action=USER_CREATED actor=admin result=SUCCESS details=Created user 'cashier1' (id=2) with role 'staff'
+2026-10-23 18:59:36,570 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 18:59:36 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 18:59:36,571 - SECURITY - INFO - [AUTH] action=LOGOUT actor=admin result=SUCCESS details=User 'admin' signed out
+2026-10-23 18:59:36,577 - SECURITY - INFO - Successful login: username='cashier1', role='staff', user_id=2
+2026-10-23 18:59:36 - SECURITY - INFO - Successful login: username='cashier1', role='staff', user_id=2
+2026-10-23 18:59:36,577 - SECURITY - INFO - [AUTH] action=LOGIN_SUCCESS actor=cashier1 result=SUCCESS details=Signed in with role 'staff'
+2026-10-23 18:59:36,587 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'users.manage'
+2026-10-23 18:59:36 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'users.manage'
+2026-10-23 18:59:36,588 - SECURITY - WARNING - [ACCESS_DENIED] action=PERMISSION_DENIED actor=cashier1 result=DENIED details=Role 'staff' denied action 'users.manage'
+2026-10-23 18:59:36,594 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'roles.manage'
+2026-10-23 18:59:36 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'roles.manage'
+2026-10-23 18:59:36,594 - SECURITY - WARNING - [ACCESS_DENIED] action=PERMISSION_DENIED actor=cashier1 result=DENIED details=Role 'staff' denied action 'roles.manage'
+2026-10-23 18:59:36,600 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'audit.view'
+2026-10-23 18:59:36 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'audit.view'
+2026-10-23 18:59:36,600 - SECURITY - WARNING - [ACCESS_DENIED] action=PERMISSION_DENIED actor=cashier1 result=DENIED details=Role 'staff' denied action 'audit.view'
+2026-10-23 18:59:36,607 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'backup.manage'
+2026-10-23 18:59:36 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'backup.manage'
+2026-10-23 18:59:36,607 - SECURITY - WARNING - [ACCESS_DENIED] action=PERMISSION_DENIED actor=cashier1 result=DENIED details=Role 'staff' denied action 'backup.manage'
+2026-10-23 18:59:36,614 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'reports.inventory'
+2026-10-23 18:59:36 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'reports.inventory'
+2026-10-23 18:59:36,614 - SECURITY - WARNING - [ACCESS_DENIED] action=PERMISSION_DENIED actor=cashier1 result=DENIED details=Role 'staff' denied action 'reports.inventory'
+2026-10-23 18:59:36,621 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'reports.orders'
+2026-10-23 18:59:36 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'reports.orders'
+2026-10-23 18:59:36,621 - SECURITY - WARNING - [ACCESS_DENIED] action=PERMISSION_DENIED actor=cashier1 result=DENIED details=Role 'staff' denied action 'reports.orders'
+2026-10-23 18:59:36,628 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'inventory.deactivate'
+2026-10-23 18:59:36 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'inventory.deactivate'
+2026-10-23 18:59:36,628 - SECURITY - WARNING - [ACCESS_DENIED] action=PERMISSION_DENIED actor=cashier1 result=DENIED details=Role 'staff' denied action 'inventory.deactivate'
+2026-10-23 18:59:36,634 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'users.manage'
+2026-10-23 18:59:36 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'users.manage'
+2026-10-23 18:59:36,634 - SECURITY - WARNING - [ACCESS_DENIED] action=PERMISSION_DENIED actor=cashier1 result=DENIED details=Role 'staff' denied action 'users.manage'
+2026-10-23 18:59:36,641 - SECURITY - INFO - User logged out: username='cashier1'
+2026-10-23 18:59:36 - SECURITY - INFO - User logged out: username='cashier1'
+2026-10-23 18:59:36,642 - SECURITY - INFO - [AUTH] action=LOGOUT actor=cashier1 result=SUCCESS details=User 'cashier1' signed out
+2026-10-23 18:59:36,700 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 18:59:36 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 18:59:36,700 - SECURITY - INFO - [AUTH] action=LOGIN_SUCCESS actor=admin result=SUCCESS details=Signed in with role 'owner'
+2026-10-23 18:59:36,713 - SECURITY - INFO - [ROLE_CHANGE] action=USER_CREATED actor=admin result=SUCCESS details=Created user 'emp_bob' (id=2) with role 'staff'
+2026-10-23 18:59:36,720 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 18:59:36 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 18:59:36,721 - SECURITY - INFO - [AUTH] action=LOGOUT actor=admin result=SUCCESS details=User 'admin' signed out
+2026-10-23 18:59:36,727 - SECURITY - INFO - Successful login: username='emp_bob', role='staff', user_id=2
+2026-10-23 18:59:36 - SECURITY - INFO - Successful login: username='emp_bob', role='staff', user_id=2
+2026-10-23 18:59:36,727 - SECURITY - INFO - [AUTH] action=LOGIN_SUCCESS actor=emp_bob result=SUCCESS details=Signed in with role 'staff'
+2026-10-23 18:59:36,732 - SECURITY - INFO - User logged out: username='emp_bob'
+2026-10-23 18:59:36 - SECURITY - INFO - User logged out: username='emp_bob'
+2026-10-23 18:59:36,732 - SECURITY - INFO - [AUTH] action=LOGOUT actor=emp_bob result=SUCCESS details=User 'emp_bob' signed out
+2026-10-23 18:59:36,739 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 18:59:36 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 18:59:36,739 - SECURITY - INFO - [AUTH] action=LOGIN_SUCCESS actor=admin result=SUCCESS details=Signed in with role 'owner'
+2026-10-23 18:59:36,746 - SECURITY - INFO - [ROLE_CHANGE] action=ROLE_UPDATED actor=admin result=SUCCESS details=Changed role for 'emp_bob' (id=2) from 'staff' to 'owner'
+2026-10-23 18:59:36,753 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 18:59:36 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 18:59:36,754 - SECURITY - INFO - [AUTH] action=LOGOUT actor=admin result=SUCCESS details=User 'admin' signed out
+2026-10-23 18:59:36,760 - SECURITY - INFO - Successful login: username='emp_bob', role='owner', user_id=2
+2026-10-23 18:59:36 - SECURITY - INFO - Successful login: username='emp_bob', role='owner', user_id=2
+2026-10-23 18:59:36,760 - SECURITY - INFO - [AUTH] action=LOGIN_SUCCESS actor=emp_bob result=SUCCESS details=Signed in with role 'owner'
+2026-10-23 18:59:36,767 - SECURITY - INFO - User logged out: username='emp_bob'
+2026-10-23 18:59:36 - SECURITY - INFO - User logged out: username='emp_bob'
+2026-10-23 18:59:36,767 - SECURITY - INFO - [AUTH] action=LOGOUT actor=emp_bob result=SUCCESS details=User 'emp_bob' signed out
+2026-10-23 18:59:36,822 - SECURITY - WARNING - Failed login attempt for username: 'admin'
+2026-10-23 18:59:36 - SECURITY - WARNING - Failed login attempt for username: 'admin'
+2026-10-23 18:59:36,822 - SECURITY - WARNING - [AUTH] action=LOGIN_FAILED actor=admin result=FAILURE details=Invalid credentials for username 'admin'
+2026-10-23 18:59:36,828 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 18:59:36 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 18:59:36,829 - SECURITY - INFO - [AUTH] action=LOGIN_SUCCESS actor=admin result=SUCCESS details=Signed in with role 'owner'
+2026-10-23 18:59:36,839 - SECURITY - INFO - Book added: book_id=1 isbn=9780134685991 by user_id=1
+2026-10-23 18:59:36,844 - SECURITY - INFO - Stock adjusted: book_id=1 change=5 by user_id=1
+2026-10-23 18:59:36,855 - SECURITY - INFO - Supplier added: supplier_id=1 by user_id=1
+2026-10-23 18:59:36,861 - SECURITY - INFO - Supplier order created: order_id=1 by user_id=1
+2026-10-23 18:59:36,867 - SECURITY - INFO - Supplier order status changed: order_id=1 pending->ordered by user_id=1
+2026-10-23 18:59:36,872 - SECURITY - INFO - Special order created id=1 by user_id=1
+2026-10-23 18:59:36,878 - SECURITY - INFO - Special order status changed id=1 requested->ordered user_id=1
+2026-10-23 18:59:36,881 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 18:59:36 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 18:59:36,881 - SECURITY - INFO - [AUTH] action=LOGOUT actor=admin result=SUCCESS details=User 'admin' signed out
+2026-10-23 18:59:36,938 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 18:59:36 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 18:59:36,939 - SECURITY - INFO - [AUTH] action=LOGIN_SUCCESS actor=admin result=SUCCESS details=Signed in with role 'owner'
+2026-10-23 18:59:36,949 - SECURITY - INFO - Book added: book_id=1 isbn=9780134685991 by user_id=1
+2026-10-23 18:59:36,950 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 18:59:36 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 18:59:36,950 - SECURITY - INFO - [AUTH] action=LOGOUT actor=admin result=SUCCESS details=User 'admin' signed out
+2026-10-23 23:41:57,026 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 23:41:57 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 23:41:57,027 - SECURITY - INFO - [AUTH] action=LOGIN_SUCCESS actor=admin result=SUCCESS details=Signed in with role 'owner'
+2026-10-23 23:41:57,034 - SECURITY - INFO - [ROLE_CHANGE] action=USER_CREATED actor=admin result=SUCCESS details=Created user 'cashier1' (id=2) with role 'staff'
+2026-10-23 23:41:57,041 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 23:41:57 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 23:41:57,041 - SECURITY - INFO - [AUTH] action=LOGOUT actor=admin result=SUCCESS details=User 'admin' signed out
+2026-10-23 23:41:57,048 - SECURITY - INFO - Successful login: username='cashier1', role='staff', user_id=2
+2026-10-23 23:41:57 - SECURITY - INFO - Successful login: username='cashier1', role='staff', user_id=2
+2026-10-23 23:41:57,049 - SECURITY - INFO - [AUTH] action=LOGIN_SUCCESS actor=cashier1 result=SUCCESS details=Signed in with role 'staff'
+2026-10-23 23:41:57,057 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'users.manage'
+2026-10-23 23:41:57 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'users.manage'
+2026-10-23 23:41:57,058 - SECURITY - WARNING - [ACCESS_DENIED] action=PERMISSION_DENIED actor=cashier1 result=DENIED details=Role 'staff' denied action 'users.manage'
+2026-10-23 23:41:57,064 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'roles.manage'
+2026-10-23 23:41:57 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'roles.manage'
+2026-10-23 23:41:57,065 - SECURITY - WARNING - [ACCESS_DENIED] action=PERMISSION_DENIED actor=cashier1 result=DENIED details=Role 'staff' denied action 'roles.manage'
+2026-10-23 23:41:57,071 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'audit.view'
+2026-10-23 23:41:57 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'audit.view'
+2026-10-23 23:41:57,071 - SECURITY - WARNING - [ACCESS_DENIED] action=PERMISSION_DENIED actor=cashier1 result=DENIED details=Role 'staff' denied action 'audit.view'
+2026-10-23 23:41:57,078 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'backup.manage'
+2026-10-23 23:41:57 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'backup.manage'
+2026-10-23 23:41:57,078 - SECURITY - WARNING - [ACCESS_DENIED] action=PERMISSION_DENIED actor=cashier1 result=DENIED details=Role 'staff' denied action 'backup.manage'
+2026-10-23 23:41:57,086 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'reports.inventory'
+2026-10-23 23:41:57 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'reports.inventory'
+2026-10-23 23:41:57,086 - SECURITY - WARNING - [ACCESS_DENIED] action=PERMISSION_DENIED actor=cashier1 result=DENIED details=Role 'staff' denied action 'reports.inventory'
+2026-10-23 23:41:57,092 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'reports.orders'
+2026-10-23 23:41:57 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'reports.orders'
+2026-10-23 23:41:57,092 - SECURITY - WARNING - [ACCESS_DENIED] action=PERMISSION_DENIED actor=cashier1 result=DENIED details=Role 'staff' denied action 'reports.orders'
+2026-10-23 23:41:57,099 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'inventory.deactivate'
+2026-10-23 23:41:57 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'inventory.deactivate'
+2026-10-23 23:41:57,099 - SECURITY - WARNING - [ACCESS_DENIED] action=PERMISSION_DENIED actor=cashier1 result=DENIED details=Role 'staff' denied action 'inventory.deactivate'
+2026-10-23 23:41:57,105 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'users.manage'
+2026-10-23 23:41:57 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'users.manage'
+2026-10-23 23:41:57,105 - SECURITY - WARNING - [ACCESS_DENIED] action=PERMISSION_DENIED actor=cashier1 result=DENIED details=Role 'staff' denied action 'users.manage'
+2026-10-23 23:41:57,113 - SECURITY - INFO - User logged out: username='cashier1'
+2026-10-23 23:41:57 - SECURITY - INFO - User logged out: username='cashier1'
+2026-10-23 23:41:57,113 - SECURITY - INFO - [AUTH] action=LOGOUT actor=cashier1 result=SUCCESS details=User 'cashier1' signed out
+2026-10-23 23:41:57,172 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 23:41:57 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 23:41:57,172 - SECURITY - INFO - [AUTH] action=LOGIN_SUCCESS actor=admin result=SUCCESS details=Signed in with role 'owner'
+2026-10-23 23:41:57,183 - SECURITY - INFO - [ROLE_CHANGE] action=USER_CREATED actor=admin result=SUCCESS details=Created user 'emp_bob' (id=2) with role 'staff'
+2026-10-23 23:41:57,192 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 23:41:57 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 23:41:57,192 - SECURITY - INFO - [AUTH] action=LOGOUT actor=admin result=SUCCESS details=User 'admin' signed out
+2026-10-23 23:41:57,199 - SECURITY - INFO - Successful login: username='emp_bob', role='staff', user_id=2
+2026-10-23 23:41:57 - SECURITY - INFO - Successful login: username='emp_bob', role='staff', user_id=2
+2026-10-23 23:41:57,199 - SECURITY - INFO - [AUTH] action=LOGIN_SUCCESS actor=emp_bob result=SUCCESS details=Signed in with role 'staff'
+2026-10-23 23:41:57,204 - SECURITY - INFO - User logged out: username='emp_bob'
+2026-10-23 23:41:57 - SECURITY - INFO - User logged out: username='emp_bob'
+2026-10-23 23:41:57,204 - SECURITY - INFO - [AUTH] action=LOGOUT actor=emp_bob result=SUCCESS details=User 'emp_bob' signed out
+2026-10-23 23:41:57,211 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 23:41:57 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 23:41:57,211 - SECURITY - INFO - [AUTH] action=LOGIN_SUCCESS actor=admin result=SUCCESS details=Signed in with role 'owner'
+2026-10-23 23:41:57,219 - SECURITY - INFO - [ROLE_CHANGE] action=ROLE_UPDATED actor=admin result=SUCCESS details=Changed role for 'emp_bob' (id=2) from 'staff' to 'owner'
+2026-10-23 23:41:57,228 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 23:41:57 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 23:41:57,228 - SECURITY - INFO - [AUTH] action=LOGOUT actor=admin result=SUCCESS details=User 'admin' signed out
+2026-10-23 23:41:57,235 - SECURITY - INFO - Successful login: username='emp_bob', role='owner', user_id=2
+2026-10-23 23:41:57 - SECURITY - INFO - Successful login: username='emp_bob', role='owner', user_id=2
+2026-10-23 23:41:57,235 - SECURITY - INFO - [AUTH] action=LOGIN_SUCCESS actor=emp_bob result=SUCCESS details=Signed in with role 'owner'
+2026-10-23 23:41:57,241 - SECURITY - INFO - User logged out: username='emp_bob'
+2026-10-23 23:41:57 - SECURITY - INFO - User logged out: username='emp_bob'
+2026-10-23 23:41:57,241 - SECURITY - INFO - [AUTH] action=LOGOUT actor=emp_bob result=SUCCESS details=User 'emp_bob' signed out
+2026-10-23 23:41:57,301 - SECURITY - WARNING - Failed login attempt for username: 'admin'
+2026-10-23 23:41:57 - SECURITY - WARNING - Failed login attempt for username: 'admin'
+2026-10-23 23:41:57,301 - SECURITY - WARNING - [AUTH] action=LOGIN_FAILED actor=admin result=FAILURE details=Invalid credentials for username 'admin'
+2026-10-23 23:41:57,307 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 23:41:57 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 23:41:57,307 - SECURITY - INFO - [AUTH] action=LOGIN_SUCCESS actor=admin result=SUCCESS details=Signed in with role 'owner'
+2026-10-23 23:41:57,319 - SECURITY - INFO - Book added: book_id=1 isbn=9780134685991 by user_id=1
+2026-10-23 23:41:57,324 - SECURITY - INFO - Stock adjusted: book_id=1 change=5 by user_id=1
+2026-10-23 23:41:57,335 - SECURITY - INFO - Supplier added: supplier_id=1 by user_id=1
+2026-10-23 23:41:57,342 - SECURITY - INFO - Supplier order created: order_id=1 by user_id=1
+2026-10-23 23:41:57,347 - SECURITY - INFO - Supplier order status changed: order_id=1 pending->ordered by user_id=1
+2026-10-23 23:41:57,353 - SECURITY - INFO - Special order created id=1 by user_id=1
+2026-10-23 23:41:57,358 - SECURITY - INFO - Special order status changed id=1 requested->ordered user_id=1
+2026-10-23 23:41:57,362 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 23:41:57 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 23:41:57,362 - SECURITY - INFO - [AUTH] action=LOGOUT actor=admin result=SUCCESS details=User 'admin' signed out
+2026-10-23 23:41:57,419 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 23:41:57 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 23:41:57,420 - SECURITY - INFO - [AUTH] action=LOGIN_SUCCESS actor=admin result=SUCCESS details=Signed in with role 'owner'
+2026-10-23 23:41:57,432 - SECURITY - INFO - Book added: book_id=1 isbn=9780134685991 by user_id=1
+2026-10-23 23:41:57,432 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 23:41:57 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 23:41:57,433 - SECURITY - INFO - [AUTH] action=LOGOUT actor=admin result=SUCCESS details=User 'admin' signed out
+2026-10-23 23:43:58,470 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 23:43:58 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 23:43:58,470 - SECURITY - INFO - [AUTH] action=LOGIN_SUCCESS actor=admin result=SUCCESS details=Signed in with role 'owner'
+2026-10-23 23:43:58,478 - SECURITY - INFO - [ROLE_CHANGE] action=USER_CREATED actor=admin result=SUCCESS details=Created user 'cashier1' (id=2) with role 'staff'
+2026-10-23 23:43:58,484 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 23:43:58 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 23:43:58,484 - SECURITY - INFO - [AUTH] action=LOGOUT actor=admin result=SUCCESS details=User 'admin' signed out
+2026-10-23 23:43:58,492 - SECURITY - INFO - Successful login: username='cashier1', role='staff', user_id=2
+2026-10-23 23:43:58 - SECURITY - INFO - Successful login: username='cashier1', role='staff', user_id=2
+2026-10-23 23:43:58,492 - SECURITY - INFO - [AUTH] action=LOGIN_SUCCESS actor=cashier1 result=SUCCESS details=Signed in with role 'staff'
+2026-10-23 23:43:58,501 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'users.manage'
+2026-10-23 23:43:58 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'users.manage'
+2026-10-23 23:43:58,502 - SECURITY - WARNING - [ACCESS_DENIED] action=PERMISSION_DENIED actor=cashier1 result=DENIED details=Role 'staff' denied action 'users.manage'
+2026-10-23 23:43:58,509 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'roles.manage'
+2026-10-23 23:43:58 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'roles.manage'
+2026-10-23 23:43:58,509 - SECURITY - WARNING - [ACCESS_DENIED] action=PERMISSION_DENIED actor=cashier1 result=DENIED details=Role 'staff' denied action 'roles.manage'
+2026-10-23 23:43:58,515 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'audit.view'
+2026-10-23 23:43:58 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'audit.view'
+2026-10-23 23:43:58,516 - SECURITY - WARNING - [ACCESS_DENIED] action=PERMISSION_DENIED actor=cashier1 result=DENIED details=Role 'staff' denied action 'audit.view'
+2026-10-23 23:43:58,522 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'backup.manage'
+2026-10-23 23:43:58 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'backup.manage'
+2026-10-23 23:43:58,522 - SECURITY - WARNING - [ACCESS_DENIED] action=PERMISSION_DENIED actor=cashier1 result=DENIED details=Role 'staff' denied action 'backup.manage'
+2026-10-23 23:43:58,529 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'reports.inventory'
+2026-10-23 23:43:58 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'reports.inventory'
+2026-10-23 23:43:58,529 - SECURITY - WARNING - [ACCESS_DENIED] action=PERMISSION_DENIED actor=cashier1 result=DENIED details=Role 'staff' denied action 'reports.inventory'
+2026-10-23 23:43:58,537 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'reports.orders'
+2026-10-23 23:43:58 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'reports.orders'
+2026-10-23 23:43:58,537 - SECURITY - WARNING - [ACCESS_DENIED] action=PERMISSION_DENIED actor=cashier1 result=DENIED details=Role 'staff' denied action 'reports.orders'
+2026-10-23 23:43:58,544 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'inventory.deactivate'
+2026-10-23 23:43:58 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'inventory.deactivate'
+2026-10-23 23:43:58,544 - SECURITY - WARNING - [ACCESS_DENIED] action=PERMISSION_DENIED actor=cashier1 result=DENIED details=Role 'staff' denied action 'inventory.deactivate'
+2026-10-23 23:43:58,550 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'users.manage'
+2026-10-23 23:43:58 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'users.manage'
+2026-10-23 23:43:58,551 - SECURITY - WARNING - [ACCESS_DENIED] action=PERMISSION_DENIED actor=cashier1 result=DENIED details=Role 'staff' denied action 'users.manage'
+2026-10-23 23:43:58,558 - SECURITY - INFO - User logged out: username='cashier1'
+2026-10-23 23:43:58 - SECURITY - INFO - User logged out: username='cashier1'
+2026-10-23 23:43:58,559 - SECURITY - INFO - [AUTH] action=LOGOUT actor=cashier1 result=SUCCESS details=User 'cashier1' signed out
+2026-10-23 23:43:58,628 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 23:43:58 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 23:43:58,628 - SECURITY - INFO - [AUTH] action=LOGIN_SUCCESS actor=admin result=SUCCESS details=Signed in with role 'owner'
+2026-10-23 23:43:58,639 - SECURITY - INFO - [ROLE_CHANGE] action=USER_CREATED actor=admin result=SUCCESS details=Created user 'emp_bob' (id=2) with role 'staff'
+2026-10-23 23:43:58,658 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 23:43:58 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 23:43:58,658 - SECURITY - INFO - [AUTH] action=LOGOUT actor=admin result=SUCCESS details=User 'admin' signed out
+2026-10-23 23:43:58,665 - SECURITY - INFO - Successful login: username='emp_bob', role='staff', user_id=2
+2026-10-23 23:43:58 - SECURITY - INFO - Successful login: username='emp_bob', role='staff', user_id=2
+2026-10-23 23:43:58,665 - SECURITY - INFO - [AUTH] action=LOGIN_SUCCESS actor=emp_bob result=SUCCESS details=Signed in with role 'staff'
+2026-10-23 23:43:58,669 - SECURITY - INFO - User logged out: username='emp_bob'
+2026-10-23 23:43:58 - SECURITY - INFO - User logged out: username='emp_bob'
+2026-10-23 23:43:58,670 - SECURITY - INFO - [AUTH] action=LOGOUT actor=emp_bob result=SUCCESS details=User 'emp_bob' signed out
+2026-10-23 23:43:58,677 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 23:43:58 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 23:43:58,677 - SECURITY - INFO - [AUTH] action=LOGIN_SUCCESS actor=admin result=SUCCESS details=Signed in with role 'owner'
+2026-10-23 23:43:58,685 - SECURITY - INFO - [ROLE_CHANGE] action=ROLE_UPDATED actor=admin result=SUCCESS details=Changed role for 'emp_bob' (id=2) from 'staff' to 'owner'
+2026-10-23 23:43:58,692 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 23:43:58 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 23:43:58,692 - SECURITY - INFO - [AUTH] action=LOGOUT actor=admin result=SUCCESS details=User 'admin' signed out
+2026-10-23 23:43:58,699 - SECURITY - INFO - Successful login: username='emp_bob', role='owner', user_id=2
+2026-10-23 23:43:58 - SECURITY - INFO - Successful login: username='emp_bob', role='owner', user_id=2
+2026-10-23 23:43:58,699 - SECURITY - INFO - [AUTH] action=LOGIN_SUCCESS actor=emp_bob result=SUCCESS details=Signed in with role 'owner'
+2026-10-23 23:43:58,704 - SECURITY - INFO - User logged out: username='emp_bob'
+2026-10-23 23:43:58 - SECURITY - INFO - User logged out: username='emp_bob'
+2026-10-23 23:43:58,705 - SECURITY - INFO - [AUTH] action=LOGOUT actor=emp_bob result=SUCCESS details=User 'emp_bob' signed out
+2026-10-23 23:43:58,778 - SECURITY - WARNING - Failed login attempt for username: 'admin'
+2026-10-23 23:43:58 - SECURITY - WARNING - Failed login attempt for username: 'admin'
+2026-10-23 23:43:58,778 - SECURITY - WARNING - [AUTH] action=LOGIN_FAILED actor=admin result=FAILURE details=Invalid credentials for username 'admin'
+2026-10-23 23:43:58,783 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 23:43:58 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 23:43:58,784 - SECURITY - INFO - [AUTH] action=LOGIN_SUCCESS actor=admin result=SUCCESS details=Signed in with role 'owner'
+2026-10-23 23:43:58,794 - SECURITY - INFO - Book added: book_id=1 isbn=9780134685991 by user_id=1
+2026-10-23 23:43:58,802 - SECURITY - INFO - Stock adjusted: book_id=1 change=5 by user_id=1
+2026-10-23 23:43:58,813 - SECURITY - INFO - Supplier added: supplier_id=1 by user_id=1
+2026-10-23 23:43:58,819 - SECURITY - INFO - Supplier order created: order_id=1 by user_id=1
+2026-10-23 23:43:58,824 - SECURITY - INFO - Supplier order status changed: order_id=1 pending->ordered by user_id=1
+2026-10-23 23:43:58,830 - SECURITY - INFO - Special order created id=1 by user_id=1
+2026-10-23 23:43:58,835 - SECURITY - INFO - Special order status changed id=1 requested->ordered user_id=1
+2026-10-23 23:43:58,838 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 23:43:58 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 23:43:58,838 - SECURITY - INFO - [AUTH] action=LOGOUT actor=admin result=SUCCESS details=User 'admin' signed out
+2026-10-23 23:43:58,893 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 23:43:58 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 23:43:58,893 - SECURITY - INFO - [AUTH] action=LOGIN_SUCCESS actor=admin result=SUCCESS details=Signed in with role 'owner'
+2026-10-23 23:43:58,904 - SECURITY - INFO - Book added: book_id=1 isbn=9780134685991 by user_id=1
+2026-10-23 23:43:58,905 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 23:43:58 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 23:43:58,905 - SECURITY - INFO - [AUTH] action=LOGOUT actor=admin result=SUCCESS details=User 'admin' signed out
+2026-10-23 23:52:29,111 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 23:52:29 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 23:52:29,111 - SECURITY - INFO - [AUTH] action=LOGIN_SUCCESS actor=admin result=SUCCESS details=Signed in with role 'owner'
+2026-10-23 23:52:29,118 - SECURITY - INFO - [ROLE_CHANGE] action=USER_CREATED actor=admin result=SUCCESS details=Created user 'cashier1' (id=2) with role 'staff'
+2026-10-23 23:52:29,125 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 23:52:29 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 23:52:29,126 - SECURITY - INFO - [AUTH] action=LOGOUT actor=admin result=SUCCESS details=User 'admin' signed out
+2026-10-23 23:52:29,132 - SECURITY - INFO - Successful login: username='cashier1', role='staff', user_id=2
+2026-10-23 23:52:29 - SECURITY - INFO - Successful login: username='cashier1', role='staff', user_id=2
+2026-10-23 23:52:29,133 - SECURITY - INFO - [AUTH] action=LOGIN_SUCCESS actor=cashier1 result=SUCCESS details=Signed in with role 'staff'
+2026-10-23 23:52:29,143 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'users.manage'
+2026-10-23 23:52:29 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'users.manage'
+2026-10-23 23:52:29,143 - SECURITY - WARNING - [ACCESS_DENIED] action=PERMISSION_DENIED actor=cashier1 result=DENIED details=Role 'staff' denied action 'users.manage'
+2026-10-23 23:52:29,149 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'roles.manage'
+2026-10-23 23:52:29 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'roles.manage'
+2026-10-23 23:52:29,149 - SECURITY - WARNING - [ACCESS_DENIED] action=PERMISSION_DENIED actor=cashier1 result=DENIED details=Role 'staff' denied action 'roles.manage'
+2026-10-23 23:52:29,156 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'audit.view'
+2026-10-23 23:52:29 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'audit.view'
+2026-10-23 23:52:29,156 - SECURITY - WARNING - [ACCESS_DENIED] action=PERMISSION_DENIED actor=cashier1 result=DENIED details=Role 'staff' denied action 'audit.view'
+2026-10-23 23:52:29,162 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'backup.manage'
+2026-10-23 23:52:29 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'backup.manage'
+2026-10-23 23:52:29,163 - SECURITY - WARNING - [ACCESS_DENIED] action=PERMISSION_DENIED actor=cashier1 result=DENIED details=Role 'staff' denied action 'backup.manage'
+2026-10-23 23:52:29,169 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'reports.inventory'
+2026-10-23 23:52:29 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'reports.inventory'
+2026-10-23 23:52:29,170 - SECURITY - WARNING - [ACCESS_DENIED] action=PERMISSION_DENIED actor=cashier1 result=DENIED details=Role 'staff' denied action 'reports.inventory'
+2026-10-23 23:52:29,176 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'reports.orders'
+2026-10-23 23:52:29 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'reports.orders'
+2026-10-23 23:52:29,176 - SECURITY - WARNING - [ACCESS_DENIED] action=PERMISSION_DENIED actor=cashier1 result=DENIED details=Role 'staff' denied action 'reports.orders'
+2026-10-23 23:52:29,182 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'inventory.deactivate'
+2026-10-23 23:52:29 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'inventory.deactivate'
+2026-10-23 23:52:29,182 - SECURITY - WARNING - [ACCESS_DENIED] action=PERMISSION_DENIED actor=cashier1 result=DENIED details=Role 'staff' denied action 'inventory.deactivate'
+2026-10-23 23:52:29,190 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'users.manage'
+2026-10-23 23:52:29 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'users.manage'
+2026-10-23 23:52:29,190 - SECURITY - WARNING - [ACCESS_DENIED] action=PERMISSION_DENIED actor=cashier1 result=DENIED details=Role 'staff' denied action 'users.manage'
+2026-10-23 23:52:29,196 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'backup.manage'
+2026-10-23 23:52:29 - SECURITY - WARNING - Access violation: user='cashier1' (role='staff') denied permission 'backup.manage'
+2026-10-23 23:52:29,197 - SECURITY - WARNING - [ACCESS_DENIED] action=PERMISSION_DENIED actor=cashier1 result=DENIED details=Role 'staff' denied action 'backup.manage'
+2026-10-23 23:52:29,202 - SECURITY - INFO - User logged out: username='cashier1'
+2026-10-23 23:52:29 - SECURITY - INFO - User logged out: username='cashier1'
+2026-10-23 23:52:29,202 - SECURITY - INFO - [AUTH] action=LOGOUT actor=cashier1 result=SUCCESS details=User 'cashier1' signed out
+2026-10-23 23:52:29,208 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 23:52:29 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 23:52:29,209 - SECURITY - INFO - [AUTH] action=LOGIN_SUCCESS actor=admin result=SUCCESS details=Signed in with role 'owner'
+2026-10-23 23:52:29,216 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 23:52:29 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 23:52:29,216 - SECURITY - INFO - [AUTH] action=LOGOUT actor=admin result=SUCCESS details=User 'admin' signed out
+2026-10-23 23:52:29,271 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 23:52:29 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 23:52:29,271 - SECURITY - INFO - [AUTH] action=LOGIN_SUCCESS actor=admin result=SUCCESS details=Signed in with role 'owner'
+2026-10-23 23:52:29,283 - SECURITY - INFO - [ROLE_CHANGE] action=USER_CREATED actor=admin result=SUCCESS details=Created user 'emp_bob' (id=2) with role 'staff'
+2026-10-23 23:52:29,290 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 23:52:29 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 23:52:29,290 - SECURITY - INFO - [AUTH] action=LOGOUT actor=admin result=SUCCESS details=User 'admin' signed out
+2026-10-23 23:52:29,297 - SECURITY - INFO - Successful login: username='emp_bob', role='staff', user_id=2
+2026-10-23 23:52:29 - SECURITY - INFO - Successful login: username='emp_bob', role='staff', user_id=2
+2026-10-23 23:52:29,297 - SECURITY - INFO - [AUTH] action=LOGIN_SUCCESS actor=emp_bob result=SUCCESS details=Signed in with role 'staff'
+2026-10-23 23:52:29,301 - SECURITY - INFO - User logged out: username='emp_bob'
+2026-10-23 23:52:29 - SECURITY - INFO - User logged out: username='emp_bob'
+2026-10-23 23:52:29,302 - SECURITY - INFO - [AUTH] action=LOGOUT actor=emp_bob result=SUCCESS details=User 'emp_bob' signed out
+2026-10-23 23:52:29,308 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 23:52:29 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 23:52:29,308 - SECURITY - INFO - [AUTH] action=LOGIN_SUCCESS actor=admin result=SUCCESS details=Signed in with role 'owner'
+2026-10-23 23:52:29,315 - SECURITY - INFO - [ROLE_CHANGE] action=ROLE_UPDATED actor=admin result=SUCCESS details=Changed role for 'emp_bob' (id=2) from 'staff' to 'owner'
+2026-10-23 23:52:29,322 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 23:52:29 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 23:52:29,323 - SECURITY - INFO - [AUTH] action=LOGOUT actor=admin result=SUCCESS details=User 'admin' signed out
+2026-10-23 23:52:29,329 - SECURITY - INFO - Successful login: username='emp_bob', role='owner', user_id=2
+2026-10-23 23:52:29 - SECURITY - INFO - Successful login: username='emp_bob', role='owner', user_id=2
+2026-10-23 23:52:29,330 - SECURITY - INFO - [AUTH] action=LOGIN_SUCCESS actor=emp_bob result=SUCCESS details=Signed in with role 'owner'
+2026-10-23 23:52:29,335 - SECURITY - INFO - User logged out: username='emp_bob'
+2026-10-23 23:52:29 - SECURITY - INFO - User logged out: username='emp_bob'
+2026-10-23 23:52:29,335 - SECURITY - INFO - [AUTH] action=LOGOUT actor=emp_bob result=SUCCESS details=User 'emp_bob' signed out
+2026-10-23 23:52:29,392 - SECURITY - WARNING - Failed login attempt for username: 'admin'
+2026-10-23 23:52:29 - SECURITY - WARNING - Failed login attempt for username: 'admin'
+2026-10-23 23:52:29,392 - SECURITY - WARNING - [AUTH] action=LOGIN_FAILED actor=admin result=FAILURE details=Invalid credentials for username 'admin'
+2026-10-23 23:52:29,398 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 23:52:29 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 23:52:29,398 - SECURITY - INFO - [AUTH] action=LOGIN_SUCCESS actor=admin result=SUCCESS details=Signed in with role 'owner'
+2026-10-23 23:52:29,408 - SECURITY - INFO - Book added: book_id=1 isbn=9780134685991 by user_id=1
+2026-10-23 23:52:29,414 - SECURITY - INFO - Stock adjusted: book_id=1 change=5 by user_id=1
+2026-10-23 23:52:29,425 - SECURITY - INFO - Supplier added: supplier_id=1 by user_id=1
+2026-10-23 23:52:29,431 - SECURITY - INFO - Supplier order created: order_id=1 by user_id=1
+2026-10-23 23:52:29,437 - SECURITY - INFO - Supplier order status changed: order_id=1 pending->ordered by user_id=1
+2026-10-23 23:52:29,443 - SECURITY - INFO - Special order created id=1 by user_id=1
+2026-10-23 23:52:29,447 - SECURITY - INFO - Special order status changed id=1 requested->ordered user_id=1
+2026-10-23 23:52:29,451 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 23:52:29 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 23:52:29,451 - SECURITY - INFO - [AUTH] action=LOGOUT actor=admin result=SUCCESS details=User 'admin' signed out
+2026-10-23 23:52:29,506 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 23:52:29 - SECURITY - INFO - Successful login: username='admin', role='owner', user_id=1
+2026-10-23 23:52:29,507 - SECURITY - INFO - [AUTH] action=LOGIN_SUCCESS actor=admin result=SUCCESS details=Signed in with role 'owner'
+2026-10-23 23:52:29,518 - SECURITY - INFO - Book added: book_id=1 isbn=9780134685991 by user_id=1
+2026-10-23 23:52:29,528 - SECURITY - INFO - [BACKUP] action=BACKUP_CREATED actor=admin result=SUCCESS details=Created backup bookstore_backup_20261023_235229_520655_pre_change_test.db (253952 bytes, sha256=f2c99f1d3c20...)
+2026-10-23 23:52:29,550 - SECURITY - INFO - Book added: book_id=2 isbn=9780306406157 by user_id=1
+2026-10-23 23:52:29,565 - SECURITY - INFO - [BACKUP] action=BACKUP_CREATED actor=admin result=SUCCESS details=Created backup bookstore_backup_20261023_235229_556156_pre_restore_safety.db (253952 bytes, sha256=8418091afb87...)
+2026-10-23 23:52:29,579 - SECURITY - INFO - [BACKUP] action=BACKUP_RESTORED actor=admin result=SUCCESS details=Restored database from bookstore_backup_20261023_235229_520655_pre_change_test.db
+2026-10-23 23:52:29,591 - SECURITY - WARNING - [BACKUP] action=BACKUP_VERIFY_FAILED actor=admin result=FAILURE details=Checksum mismatch for bookstore_backup_20261023_235229_520655_pre_change_test.db
+2026-10-23 23:52:29,596 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 23:52:29 - SECURITY - INFO - User logged out: username='admin'
+2026-10-23 23:52:29,596 - SECURITY - INFO - [AUTH] action=LOGOUT actor=admin result=SUCCESS details=User 'admin' signed out
